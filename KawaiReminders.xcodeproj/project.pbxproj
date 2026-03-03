@@ -1,0 +1,474 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 63;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0322BE629319587944EC95D4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3B70AA285801D013777063DE /* Assets.xcassets */; };
+		0CA8570BDA099817CFDF667D /* Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF827306736879318BFBF63B /* Reminder.swift */; };
+		0FC36315B002B1456228B406 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = FAFC1FF4621F3541A46CECF3 /* InfoPlist.strings */; };
+		15C69665A23BBA4B5A8EC0DC /* AppleIntelligenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5F08ED88C485120AA5F60F4 /* AppleIntelligenceService.swift */; };
+		1A9C62BAB70044DBE03B7C0E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = C684350083F7F588381CC9EA /* Localizable.strings */; };
+		1E89AEF37765A5B9C8193812 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12D9DEA77DEB40C3C01A2869 /* ContentView.swift */; };
+		25081C79FC8307CF083E3780 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A0B63B5114EB16A35C7928 /* NotificationManager.swift */; };
+		305B707CD00B8C4DA2ACE1A3 /* KawaiiHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 917E8D2725EC412A5B1BDC56 /* KawaiiHeader.swift */; };
+		7050033E7E4D1D891C14F98A /* ReminderCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12D46EA38EA63CB2ECA1F8C1 /* ReminderCard.swift */; };
+		87D9AD843AEA95769BC630B7 /* LaunchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1858FF839DF61436CC652895 /* LaunchScreen.swift */; };
+		8D445A2CF5646CB7EA183FD4 /* CollapsibleSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF5E645849F521BA44DCBFC1 /* CollapsibleSection.swift */; };
+		A7546507E598EE3AB4E6B278 /* LiquidGlassModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 293351B6D57A8F3E4D7939B2 /* LiquidGlassModifier.swift */; };
+		D11A9FEC1E81D75A6580C3CF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B691FBA4592565CF92225E0F /* PrivacyInfo.xcprivacy */; };
+		EEC344450C8A91721DBFF6B8 /* KawaiRemindersApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F4BC370E597ADE1C6B835A2 /* KawaiRemindersApp.swift */; };
+		F294C06370132E7732BFCDA1 /* AddReminderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 868607F82E22EBAF44E44F79 /* AddReminderView.swift */; };
+		F1E2D3C4B5A6F7E8D9C0B1A2 /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6A7B8C9D0E1F2 /* ChatMessage.swift */; };
+		F2E3D4C5B6A7F8E9D0C1B2A3 /* FoundationModelService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C4D5E6F7A8B9C0D1E2F3 /* FoundationModelService.swift */; };
+		F3E4D5C6B7A8F9E0D1C2B3A4 /* KawaiiIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B4C5D6E7F8A9B0C1D2E3F4 /* KawaiiIcons.swift */; };
+		F4E5D6C7B8A9F0E1D2C3B4A5 /* FloatingParticles.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4B5C6D7E8F9A0B1C2D3E4F5 /* FloatingParticles.swift */; };
+		F5E6D7C8B9A0F1E2D3C4B5A6 /* MessageBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5B6C7D8E9F0A1B2C3D4E5F6 /* MessageBubble.swift */; };
+		F6E7D8C9B0A1F2E3D4C5B6A7 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6B7C8D9E0F1A2B3C4D5E6F7 /* ChatView.swift */; };
+		A7B8C9D0E1F2A3B4C5D6E7F8 /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C8D9E0F1A2B3C4D5E6F7A8 /* LanguageManager.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		12D46EA38EA63CB2ECA1F8C1 /* ReminderCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderCard.swift; sourceTree = "<group>"; };
+		12D9DEA77DEB40C3C01A2869 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1858FF839DF61436CC652895 /* LaunchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchScreen.swift; sourceTree = "<group>"; };
+		293351B6D57A8F3E4D7939B2 /* LiquidGlassModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassModifier.swift; sourceTree = "<group>"; };
+		29CD00E9FACDF555F6374D19 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		32A0B63B5114EB16A35C7928 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		3B70AA285801D013777063DE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3C9DC928A9EE9E7000686721 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		4F40412358F365D889762F79 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		4F4BC370E597ADE1C6B835A2 /* KawaiRemindersApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KawaiRemindersApp.swift; sourceTree = "<group>"; };
+		5F45588D5D48B7987563A0EB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		868607F82E22EBAF44E44F79 /* AddReminderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddReminderView.swift; sourceTree = "<group>"; };
+		917E8D2725EC412A5B1BDC56 /* KawaiiHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KawaiiHeader.swift; sourceTree = "<group>"; };
+		9E7A05080DE03E1241309C60 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AF827306736879318BFBF63B /* Reminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminder.swift; sourceTree = "<group>"; };
+		B691FBA4592565CF92225E0F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C147E3E989689EBF666A7F48 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D5F08ED88C485120AA5F60F4 /* AppleIntelligenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleIntelligenceService.swift; sourceTree = "<group>"; };
+		D70C60B15E821B07A8210C93 /* KawaiReminders.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KawaiReminders.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DF5E645849F521BA44DCBFC1 /* CollapsibleSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsibleSection.swift; sourceTree = "<group>"; };
+		EDFD94DA212C9C7F701F9432 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1B2C3D4E5F6A7B8C9D0E1F2 /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
+		A2B3C4D5E6F7A8B9C0D1E2F3 /* FoundationModelService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoundationModelService.swift; sourceTree = "<group>"; };
+		A3B4C5D6E7F8A9B0C1D2E3F4 /* KawaiiIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KawaiiIcons.swift; sourceTree = "<group>"; };
+		A4B5C6D7E8F9A0B1C2D3E4F5 /* FloatingParticles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingParticles.swift; sourceTree = "<group>"; };
+		A5B6C7D8E9F0A1B2C3D4E5F6 /* MessageBubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBubble.swift; sourceTree = "<group>"; };
+		A6B7C8D9E0F1A2B3C4D5E6F7 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		B7C8D9E0F1A2B3C4D5E6F7A8 /* LanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageManager.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0273C606CB14B6FE1F8080A2 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6A7B8C9D0E1F2 /* ChatMessage.swift */,
+				AF827306736879318BFBF63B /* Reminder.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		151A8D4E0E8AE6C7B9D4D954 /* Modifiers */ = {
+			isa = PBXGroup;
+			children = (
+				293351B6D57A8F3E4D7939B2 /* LiquidGlassModifier.swift */,
+			);
+			path = Modifiers;
+			sourceTree = "<group>";
+		};
+		1E101BAF4121F25385F72305 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				868607F82E22EBAF44E44F79 /* AddReminderView.swift */,
+				A6B7C8D9E0F1A2B3C4D5E6F7 /* ChatView.swift */,
+				12D9DEA77DEB40C3C01A2869 /* ContentView.swift */,
+				1858FF839DF61436CC652895 /* LaunchScreen.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		58B0917B6C1025396DF250C5 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				DF5E645849F521BA44DCBFC1 /* CollapsibleSection.swift */,
+				A4B5C6D7E8F9A0B1C2D3E4F5 /* FloatingParticles.swift */,
+				917E8D2725EC412A5B1BDC56 /* KawaiiHeader.swift */,
+				A3B4C5D6E7F8A9B0C1D2E3F4 /* KawaiiIcons.swift */,
+				A5B6C7D8E9F0A1B2C3D4E5F6 /* MessageBubble.swift */,
+				12D46EA38EA63CB2ECA1F8C1 /* ReminderCard.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		CA9A17A50A1EDC10E41B99F6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D70C60B15E821B07A8210C93 /* KawaiReminders.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D8B91E14315130E890141D21 = {
+			isa = PBXGroup;
+			children = (
+				FF59E684B2B7DD18E54D3C3A /* KawaiReminders */,
+				CA9A17A50A1EDC10E41B99F6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F19F4F048D9CD7228E9281D9 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				D5F08ED88C485120AA5F60F4 /* AppleIntelligenceService.swift */,
+				A2B3C4D5E6F7A8B9C0D1E2F3 /* FoundationModelService.swift */,
+				B7C8D9E0F1A2B3C4D5E6F7A8 /* LanguageManager.swift */,
+				32A0B63B5114EB16A35C7928 /* NotificationManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		FF59E684B2B7DD18E54D3C3A /* KawaiReminders */ = {
+			isa = PBXGroup;
+			children = (
+				3B70AA285801D013777063DE /* Assets.xcassets */,
+				5F45588D5D48B7987563A0EB /* Info.plist */,
+				FAFC1FF4621F3541A46CECF3 /* InfoPlist.strings */,
+				4F4BC370E597ADE1C6B835A2 /* KawaiRemindersApp.swift */,
+				C684350083F7F588381CC9EA /* Localizable.strings */,
+				B691FBA4592565CF92225E0F /* PrivacyInfo.xcprivacy */,
+				58B0917B6C1025396DF250C5 /* Components */,
+				0273C606CB14B6FE1F8080A2 /* Models */,
+				151A8D4E0E8AE6C7B9D4D954 /* Modifiers */,
+				F19F4F048D9CD7228E9281D9 /* Services */,
+				1E101BAF4121F25385F72305 /* Views */,
+			);
+			path = KawaiReminders;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2581704F5B4FCC46F3AC9662 /* KawaiReminders */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C8E91F741CF1C4A5E3785ABD /* Build configuration list for PBXNativeTarget "KawaiReminders" */;
+			buildPhases = (
+				3A25912F87A44AC6119134A2 /* Sources */,
+				C8553963DCD08CD8A6DFA13C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KawaiReminders;
+			packageProductDependencies = (
+			);
+			productName = KawaiReminders;
+			productReference = D70C60B15E821B07A8210C93 /* KawaiReminders.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		36C6B6594C0846FF43A457D6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2581704F5B4FCC46F3AC9662 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 3795B8621CDECB8BB5A3C40C /* Build configuration list for PBXProject "KawaiReminders" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				es,
+				fr,
+			);
+			mainGroup = D8B91E14315130E890141D21;
+			minimizedProjectReferenceProxies = 1;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2581704F5B4FCC46F3AC9662 /* KawaiReminders */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C8553963DCD08CD8A6DFA13C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0322BE629319587944EC95D4 /* Assets.xcassets in Resources */,
+				0FC36315B002B1456228B406 /* InfoPlist.strings in Resources */,
+				1A9C62BAB70044DBE03B7C0E /* Localizable.strings in Resources */,
+				D11A9FEC1E81D75A6580C3CF /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3A25912F87A44AC6119134A2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F294C06370132E7732BFCDA1 /* AddReminderView.swift in Sources */,
+				15C69665A23BBA4B5A8EC0DC /* AppleIntelligenceService.swift in Sources */,
+				F1E2D3C4B5A6F7E8D9C0B1A2 /* ChatMessage.swift in Sources */,
+				F6E7D8C9B0A1F2E3D4C5B6A7 /* ChatView.swift in Sources */,
+				8D445A2CF5646CB7EA183FD4 /* CollapsibleSection.swift in Sources */,
+				1E89AEF37765A5B9C8193812 /* ContentView.swift in Sources */,
+				F4E5D6C7B8A9F0E1D2C3B4A5 /* FloatingParticles.swift in Sources */,
+				F2E3D4C5B6A7F8E9D0C1B2A3 /* FoundationModelService.swift in Sources */,
+				EEC344450C8A91721DBFF6B8 /* KawaiRemindersApp.swift in Sources */,
+				305B707CD00B8C4DA2ACE1A3 /* KawaiiHeader.swift in Sources */,
+				F3E4D5C6B7A8F9E0D1C2B3A4 /* KawaiiIcons.swift in Sources */,
+				A7B8C9D0E1F2A3B4C5D6E7F8 /* LanguageManager.swift in Sources */,
+				87D9AD843AEA95769BC630B7 /* LaunchScreen.swift in Sources */,
+				A7546507E598EE3AB4E6B278 /* LiquidGlassModifier.swift in Sources */,
+				F5E6D7C8B9A0F1E2D3C4B5A6 /* MessageBubble.swift in Sources */,
+				25081C79FC8307CF083E3780 /* NotificationManager.swift in Sources */,
+				0CA8570BDA099817CFDF667D /* Reminder.swift in Sources */,
+				7050033E7E4D1D891C14F98A /* ReminderCard.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		C684350083F7F588381CC9EA /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				EDFD94DA212C9C7F701F9432 /* en */,
+				4F40412358F365D889762F79 /* es */,
+				C147E3E989689EBF666A7F48 /* fr */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		FAFC1FF4621F3541A46CECF3 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				29CD00E9FACDF555F6374D19 /* en */,
+				9E7A05080DE03E1241309C60 /* es */,
+				3C9DC928A9EE9E7000686721 /* fr */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		03A3B350DEF5D5D097F4020B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KawaiReminders/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexmitre.kawaireminders;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		251F5E6B0FF83864FC75BE94 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 8UTGJ9D5B6;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = KawaiReminders/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexmitre.kawaireminders;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		623A13823911200C98189E6B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 8UTGJ9D5B6;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = KawaiReminders/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexmitre.kawaireminders;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C68B52621EE85CC044996B93 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KawaiReminders/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexmitre.kawaireminders;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3795B8621CDECB8BB5A3C40C /* Build configuration list for PBXProject "KawaiReminders" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C68B52621EE85CC044996B93 /* Debug */,
+				03A3B350DEF5D5D097F4020B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C8E91F741CF1C4A5E3785ABD /* Build configuration list for PBXNativeTarget "KawaiReminders" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				251F5E6B0FF83864FC75BE94 /* Debug */,
+				623A13823911200C98189E6B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 36C6B6594C0846FF43A457D6 /* Project object */;
+}

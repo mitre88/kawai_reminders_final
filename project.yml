@@ -1,0 +1,37 @@
+name: KawaiReminders
+options:
+  bundleIdPrefix: com.alexmitre
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+
+settings:
+  MARKETING_VERSION: "1.0"
+  CURRENT_PROJECT_VERSION: "1"
+  GENERATE_INFOPLIST_FILE: NO
+  INFOPLIST_FILE: KawaiReminders/Info.plist
+  PRODUCT_BUNDLE_IDENTIFIER: com.alexmitre.kawaireminders
+  DEVELOPMENT_TEAM: ""
+  CODE_SIGN_STYLE: Automatic
+  ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  SWIFT_VERSION: "6.0"
+  IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+
+targets:
+  KawaiReminders:
+    type: application
+    platform: iOS
+    sources:
+      - KawaiReminders
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.alexmitre.kawaireminders
+      INFOPLIST_FILE: KawaiReminders/Info.plist
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      DEVELOPMENT_TEAM: ""
+      CODE_SIGN_STYLE: Automatic
+      TARGETED_DEVICE_FAMILY: "1,2"
+      SUPPORTS_MACCATALYST: false
+      ENABLE_PREVIEWS: true
+    attributes:
+      ProvisioningStyle: Automatic

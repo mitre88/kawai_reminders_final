@@ -1,0 +1,4 @@
+/* Spanish InfoPlist Strings */
+"CFBundleDisplayName" = "Kawai Reminders";
+"NSUserNotificationsUsageDescription" = "Kawai Reminders necesita notificaciones para recordarte tus tareas";
+"NSAppleIntelligenceUsageDescription" = "Kawai Reminders usa Apple Intelligence para proporcionar sugerencias inteligentes y procesamiento de lenguaje natural para tus recordatorios.";

@@ -1,0 +1,106 @@
+/* English Localization */
+
+/* App Name */
+"app_name" = "Kawai Reminders";
+
+/* Main View */
+"section_pending" = "Pending";
+"section_completed" = "Completed";
+"empty_state_title" = "No reminders yet!";
+"empty_state_message" = "Tap the + button to add one";
+
+/* Add Reminder */
+"add_reminder_title" = "New Reminder";
+"add_reminder_placeholder" = "Enter reminder...";
+"add_reminder_button" = "Add";
+"cancel_button" = "Cancel";
+"choose_icon" = "Choose Icon";
+"choose_color" = "Choose Color";
+"set_due_date" = "Set Due Date";
+"set_notification" = "Set Notification";
+"priority_label" = "Priority";
+
+/* Notifications */
+"notification_permission_title" = "Enable Notifications";
+"notification_permission_message" = "Get reminded about your tasks on time";
+"notification_permission_allow" = "Allow";
+"notification_permission_later" = "Later";
+"reminder_notification_title" = "Reminder 🎀";
+"notification_usage_description" = "Kawai Reminders needs notifications to remind you about your tasks";
+
+/* Priority Levels */
+"priority_normal" = "Normal";
+"priority_medium" = "Medium";
+"priority_high" = "High";
+
+/* Actions */
+"delete" = "Delete";
+"complete" = "Complete";
+"uncomplete" = "Uncomplete";
+"edit" = "Edit";
+
+/* Days of Week */
+"monday" = "Monday";
+"tuesday" = "Tuesday";
+"wednesday" = "Wednesday";
+"thursday" = "Thursday";
+"friday" = "Friday";
+"saturday" = "Saturday";
+"sunday" = "Sunday";
+
+/* Dates */
+"today" = "Today";
+"tomorrow" = "Tomorrow";
+"yesterday" = "Yesterday";
+
+/* Chat */
+"chat_title" = "Sakura AI";
+"chat_placeholder" = "Type a message...";
+"chat_welcome_title" = "Hi, I'm Sakura~";
+"chat_welcome_message" = "Your kawaii reminder assistant.\nAsk me about your pending tasks uwu";
+"chat_clear" = "Clear chat";
+"chat_ai_status_available" = "On-device AI";
+"chat_ai_status_unavailable" = "Not available";
+
+/* Settings */
+"settings_title" = "Settings";
+"settings_notifications" = "Notifications";
+"settings_notifications_on" = "Enabled";
+"settings_notifications_off" = "Disabled";
+"settings_ai" = "Apple Intelligence";
+"settings_ai_subtitle" = "On-device AI";
+"settings_theme" = "Theme";
+"settings_theme_value" = "Kawaii Pink";
+"settings_language" = "Language";
+"settings_language_value" = "Automatic";
+
+/* Stats */
+"stats_title" = "Statistics";
+"stats_pending" = "Pending";
+"stats_completed" = "Completed";
+"stats_total" = "Total";
+
+/* Calendar */
+"calendar_nothing_today" = "Nothing pending today~";
+"calendar_upcoming" = "Upcoming";
+
+/* Tabs */
+"tab_home" = "Home";
+"tab_calendar" = "Calendar";
+"tab_chat" = "Chat";
+"tab_settings" = "Settings";
+
+/* Greetings */
+"greeting_morning" = "Good morning~";
+"greeting_afternoon" = "Good afternoon~";
+"greeting_evening" = "Good evening~";
+
+/* Chat extras */
+"chat_error_message" = "Oops, something went wrong~ Try again uwu";
+"chat_quick_action_1" = "What do I have pending?";
+"chat_quick_action_2" = "Give me productivity tips";
+"chat_quick_action_3" = "Help me get organized";
+
+/* Add Reminder extras */
+"ai_suggestions_title" = "AI Suggestions";
+"reminder_text_placeholder" = "Write your reminder...";

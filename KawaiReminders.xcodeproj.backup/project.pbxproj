@@ -1,0 +1,83 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXFileReference section */
+		KawaiRemindersApp /* KawaiRemindersApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KawaiRemindersApp.swift; sourceTree = "<group>"; };
+		Reminder /* Reminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminder.swift; sourceTree = "<group>"; };
+		AppleIntelligenceService /* AppleIntelligenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleIntelligenceService.swift; sourceTree = "<group>"; };
+		LiquidGlassModifier /* LiquidGlassModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassModifier.swift; sourceTree = "<group>"; };
+		ReminderCard /* ReminderCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderCard.swift; sourceTree = "<group>"; };
+		KawaiiHeader /* KawaiiHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KawaiiHeader.swift; sourceTree = "<group>"; };
+		CollapsibleSection /* CollapsibleSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsibleSection.swift; sourceTree = "<group>"; };
+		AddReminderView /* AddReminderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddReminderView.swift; sourceTree = "<group>"; };
+		ContentView /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		KawaiReminders = {
+			isa = PBXGroup;
+			children = (
+				KawaiRemindersApp,
+				Models,
+				Views,
+				Components,
+				Services,
+				Modifiers,
+				Assets.xcassets,
+			);
+			path = KawaiReminders;
+			sourceTree = "<group>";
+		};
+		Models = {
+			isa = PBXGroup;
+			children = (
+				Reminder,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		Views = {
+			isa = PBXGroup;
+			children = (
+				ContentView,
+				AddReminderView,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		Components = {
+			isa = PBXGroup;
+			children = (
+				ReminderCard,
+				KawaiiHeader,
+				CollapsibleSection,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		Services = {
+			isa = PBXGroup;
+			children = (
+				AppleIntelligenceService,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		Modifiers = {
+			isa = PBXGroup;
+			children = (
+				LiquidGlassModifier,
+			);
+			path = Modifiers;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+	};
+	rootObject = /* Project object */;
+}
