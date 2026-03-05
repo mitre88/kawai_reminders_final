@@ -2,7 +2,7 @@
 //  CollapsibleSection.swift
 //  KawaiReminders
 //
-//  Collapsible section with fluid spring animations
+//  Collapsible section with fluid spring animations and VoiceOver support.
 //
 
 import SwiftUI
@@ -23,11 +23,9 @@ struct CollapsibleSection<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Section header
             Button(action: {
                 let generator = UIImpactFeedbackGenerator(style: .light)
                 generator.impactOccurred()
-
                 withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) {
                     isExpanded.toggle()
                 }
@@ -36,11 +34,10 @@ struct CollapsibleSection<Content: View>: View {
                     Spacer()
 
                     Text(title.uppercased())
-                        .font(.system(size: 13, weight: .bold, design: .default))
+                        .font(.system(size: 13, weight: .bold))
                         .foregroundStyle(Color(red: 0.4, green: 0.25, blue: 0.5))
                         .tracking(1.2)
 
-                    // Count badge
                     Text("\(count)")
                         .font(.system(size: 12, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
@@ -56,6 +53,7 @@ struct CollapsibleSection<Content: View>: View {
                                     )
                                 )
                         )
+                        .accessibilityLabel("\(count) items")
 
                     Spacer()
 
@@ -68,8 +66,10 @@ struct CollapsibleSection<Content: View>: View {
                 .padding(.horizontal, 20)
                 .padding(.vertical, 8)
             }
+            .accessibilityLabel("\(title), \(count) items, \(isExpanded ? "expanded" : "collapsed")")
+            .accessibilityHint("Double tap to \(isExpanded ? "collapse" : "expand")")
+            .accessibilityAddTraits(.isButton)
 
-            // Content
             if isExpanded {
                 VStack(spacing: 10) {
                     content

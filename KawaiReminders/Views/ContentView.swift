@@ -2,7 +2,7 @@
 //  ContentView.swift
 //  KawaiReminders
 //
-//  Main view with kawaii aesthetic, functional tabs, and fluid transitions
+//  Main view using native TabView (iOS 26 Liquid Glass automatic on tab bar)
 //
 
 import SwiftUI
@@ -23,8 +23,6 @@ struct ContentView: View {
     @State private var showLanguagePicker = false
     @State private var languageManager = LanguageManager.shared
 
-    @Namespace private var tabAnimation
-
     var pendingReminders: [Reminder] {
         aiService.reprioritizeReminders(reminders.filter { !$0.isCompleted })
     }
@@ -34,68 +32,22 @@ struct ContentView: View {
     }
 
     var body: some View {
-        ZStack {
-            // Background
-            backgroundGradient
-                .ignoresSafeArea()
-
-            // Floating particles
-            FloatingParticles(count: 10)
-                .ignoresSafeArea()
-
-            // Tab content
-            VStack(spacing: 0) {
-                switch selectedTab {
-                case 0:
-                    homeTab
-                        .transition(.asymmetric(
-                            insertion: .opacity.combined(with: .offset(x: -30)),
-                            removal: .opacity.combined(with: .offset(x: -30))
-                        ))
-                case 1:
-                    calendarTab
-                        .transition(.asymmetric(
-                            insertion: .opacity.combined(with: .offset(x: selectedTab > 0 ? 30 : -30)),
-                            removal: .opacity.combined(with: .offset(x: -30))
-                        ))
-                case 2:
-                    ChatView()
-                        .transition(.asymmetric(
-                            insertion: .opacity.combined(with: .offset(x: 30)),
-                            removal: .opacity.combined(with: .offset(x: 30))
-                        ))
-                default:
-                    settingsTab
-                        .transition(.asymmetric(
-                            insertion: .opacity.combined(with: .offset(x: 30)),
-                            removal: .opacity.combined(with: .offset(x: 30))
-                        ))
-                }
-
-                Spacer(minLength: 0)
+        // Native TabView: iOS 26 applies Liquid Glass to tab bar automatically
+        TabView(selection: $selectedTab) {
+            Tab(languageManager.localized("tab_home"), systemImage: "house.fill", value: 0) {
+                homeTab
             }
-
-            // FAB (only on home tab)
-            if selectedTab == 0 {
-                VStack {
-                    Spacer()
-                    HStack {
-                        Spacer()
-                        fabButton
-                            .padding(.trailing, 24)
-                            .padding(.bottom, 100)
-                    }
-                }
-                .transition(.scale(scale: 0.5).combined(with: .opacity))
+            Tab(languageManager.localized("tab_calendar"), systemImage: "calendar", value: 1) {
+                calendarTab
             }
-
-            // Tab bar
-            VStack {
-                Spacer()
-                tabBar
+            Tab(languageManager.localized("tab_chat"), systemImage: "bubble.left.and.bubble.right.fill", value: 2) {
+                ChatView()
+            }
+            Tab(languageManager.localized("tab_settings"), systemImage: "gearshape.fill", value: 3) {
+                settingsTab
             }
         }
-        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: selectedTab)
+        .tint(Color(red: 0.89, green: 0.0, blue: 0.49))
         .sheet(isPresented: $showAddReminder) {
             AddReminderView { title, icon, color, priority, dueDate, notificationTime in
                 addReminder(title: title, icon: icon, color: color, priority: priority, dueDate: dueDate, notificationTime: notificationTime)
@@ -125,143 +77,140 @@ struct ContentView: View {
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )
+        .ignoresSafeArea()
     }
 
     // MARK: - Home Tab
 
     private var homeTab: some View {
-        VStack(spacing: 0) {
-            KawaiiHeader()
-                .padding(.bottom, 16)
-                .opacity(appeared ? 1 : 0)
-                .offset(y: appeared ? 0 : -20)
+        ZStack {
+            backgroundGradient
+            FloatingParticles(count: 10)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
 
             ScrollView {
-                VStack(spacing: 20) {
-                    // Pending section
-                    if !pendingReminders.isEmpty {
-                        CollapsibleSection(
-                            title: languageManager.localized("section_pending"),
-                            count: pendingReminders.count,
-                            isExpanded: $pendingExpanded
-                        ) {
-                            ForEach(Array(pendingReminders.enumerated()), id: \.element.id) { index, reminder in
-                                ReminderCard(
-                                    reminder: reminder,
-                                    onToggleComplete: { toggleReminder(reminder) },
-                                    onDelete: { deleteReminder(reminder) }
-                                )
-                                .padding(.horizontal, 20)
-                                .transition(.asymmetric(
-                                    insertion: .scale(scale: 0.85).combined(with: .opacity).combined(with: .offset(y: 10)),
-                                    removal: .scale(scale: 0.85).combined(with: .opacity)
-                                ))
-                                .opacity(appeared ? 1 : 0)
-                                .offset(y: appeared ? 0 : 15)
-                                .animation(
-                                    .spring(response: 0.5, dampingFraction: 0.7).delay(Double(index) * 0.06),
-                                    value: appeared
-                                )
+                VStack(spacing: 0) {
+                    KawaiiHeader()
+                        .padding(.bottom, 16)
+                        .opacity(appeared ? 1 : 0)
+                        .offset(y: appeared ? 0 : -20)
+
+                    VStack(spacing: 20) {
+                        if !pendingReminders.isEmpty {
+                            CollapsibleSection(
+                                title: languageManager.localized("section_pending"),
+                                count: pendingReminders.count,
+                                isExpanded: $pendingExpanded
+                            ) {
+                                ForEach(Array(pendingReminders.enumerated()), id: \.element.id) { index, reminder in
+                                    ReminderCard(
+                                        reminder: reminder,
+                                        onToggleComplete: { toggleReminder(reminder) },
+                                        onDelete: { deleteReminder(reminder) }
+                                    )
+                                    .padding(.horizontal, 20)
+                                    .transition(.asymmetric(
+                                        insertion: .scale(scale: 0.85).combined(with: .opacity).combined(with: .offset(y: 10)),
+                                        removal: .scale(scale: 0.85).combined(with: .opacity)
+                                    ))
+                                    .opacity(appeared ? 1 : 0)
+                                    .offset(y: appeared ? 0 : 15)
+                                    .animation(
+                                        .spring(response: 0.5, dampingFraction: 0.7).delay(Double(index) * 0.06),
+                                        value: appeared
+                                    )
+                                }
                             }
                         }
-                    }
 
-                    // Completed section
-                    if !completedReminders.isEmpty {
-                        CollapsibleSection(
-                            title: languageManager.localized("section_completed"),
-                            count: completedReminders.count,
-                            isExpanded: $completedExpanded
-                        ) {
-                            ForEach(completedReminders) { reminder in
-                                ReminderCard(
-                                    reminder: reminder,
-                                    onToggleComplete: { toggleReminder(reminder) },
-                                    onDelete: { deleteReminder(reminder) }
-                                )
-                                .padding(.horizontal, 20)
-                                .transition(.asymmetric(
-                                    insertion: .scale(scale: 0.85).combined(with: .opacity),
-                                    removal: .scale(scale: 0.85).combined(with: .opacity)
-                                ))
+                        if !completedReminders.isEmpty {
+                            CollapsibleSection(
+                                title: languageManager.localized("section_completed"),
+                                count: completedReminders.count,
+                                isExpanded: $completedExpanded
+                            ) {
+                                ForEach(completedReminders) { reminder in
+                                    ReminderCard(
+                                        reminder: reminder,
+                                        onToggleComplete: { toggleReminder(reminder) },
+                                        onDelete: { deleteReminder(reminder) }
+                                    )
+                                    .padding(.horizontal, 20)
+                                    .transition(.asymmetric(
+                                        insertion: .scale(scale: 0.85).combined(with: .opacity),
+                                        removal: .scale(scale: 0.85).combined(with: .opacity)
+                                    ))
+                                }
                             }
                         }
-                    }
 
-                    // Empty state
-                    if reminders.isEmpty {
-                        emptyState
-                            .transition(.scale(scale: 0.9).combined(with: .opacity))
+                        if reminders.isEmpty {
+                            emptyState
+                                .transition(.scale(scale: 0.9).combined(with: .opacity))
+                        }
                     }
+                    .padding(.bottom, 32)
                 }
-                .padding(.bottom, 120)
+            }
+
+            // FAB
+            VStack {
+                Spacer()
+                HStack {
+                    Spacer()
+                    fabButton
+                        .padding(.trailing, 24)
+                        .padding(.bottom, 16)
+                }
             }
         }
+        .ignoresSafeArea(edges: .top)
     }
 
     // MARK: - Calendar Tab
 
     private var calendarTab: some View {
-        VStack(spacing: 0) {
-            // Header
-            VStack(spacing: 6) {
-                Text(languageManager.localized("today"))
-                    .font(.system(size: 32, weight: .bold, design: .default))
-                    .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
-
-                Text(formattedDate)
-                    .font(.system(size: 14, weight: .medium, design: .default))
-                    .foregroundStyle(Color(red: 0.45, green: 0.3, blue: 0.55))
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 6)
-                    .background(Capsule().fill(Color(red: 0.2, green: 0.1, blue: 0.3).opacity(0.08)))
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.horizontal, 20)
-            .padding(.top, 16)
-            .padding(.bottom, 20)
+        ZStack {
+            backgroundGradient
+            FloatingParticles(count: 6)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
 
             ScrollView {
-                VStack(spacing: 16) {
-                    // Today's reminders
-                    let todayReminders = remindersForToday
-                    if todayReminders.isEmpty {
-                        VStack(spacing: 12) {
-                            Image(systemName: "calendar.badge.checkmark")
-                                .font(.system(size: 40))
-                                .foregroundStyle(Color(red: 0.45, green: 0.3, blue: 0.55).opacity(0.6))
-                            Text(languageManager.localized("calendar_nothing_today"))
-                                .font(.system(size: 16, weight: .medium, design: .default))
-                                .foregroundStyle(Color(red: 0.45, green: 0.3, blue: 0.55).opacity(0.7))
-                        }
-                        .padding(.top, 60)
-                    } else {
-                        ForEach(Array(todayReminders.enumerated()), id: \.element.id) { index, reminder in
-                            ReminderCard(
-                                reminder: reminder,
-                                onToggleComplete: { toggleReminder(reminder) },
-                                onDelete: { deleteReminder(reminder) }
-                            )
-                            .padding(.horizontal, 20)
-                            .transition(.asymmetric(
-                                insertion: .scale(scale: 0.85).combined(with: .opacity),
-                                removal: .scale(scale: 0.85).combined(with: .opacity)
-                            ))
-                        }
+                VStack(spacing: 0) {
+                    VStack(spacing: 6) {
+                        Text(languageManager.localized("today"))
+                            .font(.system(size: 32, weight: .bold))
+                            .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
+
+                        Text(formattedDate)
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundStyle(Color(red: 0.45, green: 0.3, blue: 0.55))
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 6)
+                            .background(Capsule().fill(Color(red: 0.2, green: 0.1, blue: 0.3).opacity(0.08)))
                     }
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 16)
+                    .padding(.bottom, 20)
 
-                    // Upcoming section
-                    let upcoming = upcomingReminders
-                    if !upcoming.isEmpty {
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text(languageManager.localized("calendar_upcoming"))
-                                .font(.system(size: 18, weight: .bold, design: .default))
-                                .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
-                                .frame(maxWidth: .infinity)
-                                .padding(.horizontal, 20)
-                                .padding(.top, 8)
-
-                            ForEach(upcoming) { reminder in
+                    VStack(spacing: 16) {
+                        let todayReminders = remindersForToday
+                        if todayReminders.isEmpty {
+                            VStack(spacing: 12) {
+                                Image(systemName: "calendar.badge.checkmark")
+                                    .font(.system(size: 40))
+                                    .foregroundStyle(Color(red: 0.45, green: 0.3, blue: 0.55).opacity(0.6))
+                                Text(languageManager.localized("calendar_nothing_today"))
+                                    .font(.system(size: 16, weight: .medium))
+                                    .foregroundStyle(Color(red: 0.45, green: 0.3, blue: 0.55).opacity(0.7))
+                            }
+                            .padding(.top, 60)
+                            .accessibilityElement(children: .combine)
+                        } else {
+                            ForEach(todayReminders) { reminder in
                                 ReminderCard(
                                     reminder: reminder,
                                     onToggleComplete: { toggleReminder(reminder) },
@@ -270,64 +219,80 @@ struct ContentView: View {
                                 .padding(.horizontal, 20)
                             }
                         }
+
+                        let upcoming = upcomingReminders
+                        if !upcoming.isEmpty {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text(languageManager.localized("calendar_upcoming"))
+                                    .font(.system(size: 18, weight: .bold))
+                                    .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.horizontal, 20)
+                                    .padding(.top, 8)
+
+                                ForEach(upcoming) { reminder in
+                                    ReminderCard(
+                                        reminder: reminder,
+                                        onToggleComplete: { toggleReminder(reminder) },
+                                        onDelete: { deleteReminder(reminder) }
+                                    )
+                                    .padding(.horizontal, 20)
+                                }
+                            }
+                        }
                     }
+                    .padding(.bottom, 32)
                 }
-                .padding(.bottom, 120)
             }
         }
+        .ignoresSafeArea(edges: .top)
     }
 
     // MARK: - Settings Tab
 
     private var settingsTab: some View {
-        VStack(spacing: 0) {
-            Text(languageManager.localized("settings_title"))
-                .font(.system(size: 32, weight: .bold))
-                .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, 20)
-                .padding(.top, 16)
-                .padding(.bottom, 20)
+        ZStack {
+            Color(red: 0.97, green: 0.95, blue: 0.99).ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: 16) {
-                    settingsRow(icon: "bell.badge.fill", color: .pink, title: languageManager.localized("settings_notifications"), subtitle: notificationManager.permissionGranted ? languageManager.localized("settings_notifications_on") : languageManager.localized("settings_notifications_off"))
+                VStack(spacing: 0) {
+                    Text(languageManager.localized("settings_title"))
+                        .font(.system(size: 32, weight: .bold))
+                        .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 20)
+                        .padding(.top, 16)
+                        .padding(.bottom, 20)
 
-                    settingsRow(icon: "brain.head.profile.fill", color: .purple, title: languageManager.localized("settings_ai"), subtitle: languageManager.localized("settings_ai_subtitle"))
+                    VStack(spacing: 16) {
+                        settingsRow(
+                            icon: "bell.badge.fill",
+                            color: .pink,
+                            title: languageManager.localized("settings_notifications"),
+                            subtitle: notificationManager.permissionGranted
+                                ? languageManager.localized("settings_notifications_on")
+                                : languageManager.localized("settings_notifications_off")
+                        )
+                        .accessibilityLabel("\(languageManager.localized("settings_notifications")): \(notificationManager.permissionGranted ? languageManager.localized("settings_notifications_on") : languageManager.localized("settings_notifications_off"))")
 
-                    settingsRow(icon: "paintpalette.fill", color: .mint, title: languageManager.localized("settings_theme"), subtitle: languageManager.localized("settings_theme_value"))
+                        settingsRow(icon: "brain.head.profile.fill", color: .purple, title: languageManager.localized("settings_ai"), subtitle: languageManager.localized("settings_ai_subtitle"))
 
-                    // Language selector
-                    Button(action: { showLanguagePicker = true }) {
-                        settingsRow(icon: "globe", color: .blue, title: languageManager.localized("settings_language"), subtitle: languageManager.displayName)
-                    }
-                    .buttonStyle(.plain)
+                        settingsRow(icon: "paintpalette.fill", color: .mint, title: languageManager.localized("settings_theme"), subtitle: languageManager.localized("settings_theme_value"))
 
-                    // Stats
-                    VStack(spacing: 12) {
-                        Text(languageManager.localized("stats_title"))
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
-                            .frame(maxWidth: .infinity)
-
-                        HStack(spacing: 16) {
-                            statCard(value: "\(pendingReminders.count)", label: languageManager.localized("stats_pending"), color: .pink)
-                            statCard(value: "\(completedReminders.count)", label: languageManager.localized("stats_completed"), color: .mint)
-                            statCard(value: "\(reminders.count)", label: languageManager.localized("stats_total"), color: .purple)
+                        Button(action: { showLanguagePicker = true }) {
+                            settingsRow(icon: "globe", color: .blue, title: languageManager.localized("settings_language"), subtitle: languageManager.displayName)
                         }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("\(languageManager.localized("settings_language")): \(languageManager.displayName)")
+                        .accessibilityHint("Double tap to change language")
+
+                        statsSection
                     }
-                    .padding(20)
-                    .background(
-                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .fill(.white.opacity(0.92))
-                            .shadow(color: Color(red: 0.2, green: 0.1, blue: 0.3).opacity(0.08), radius: 12, y: 4)
-                    )
-                    .padding(.horizontal, 20)
-                    .padding(.top, 8)
+                    .padding(.bottom, 32)
                 }
-                .padding(.bottom, 120)
             }
         }
+        .ignoresSafeArea(edges: .top)
     }
 
     private func settingsRow(icon: String, color: Color, title: String, subtitle: String) -> some View {
@@ -336,19 +301,18 @@ struct ContentView: View {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(color.opacity(0.1))
                     .frame(width: 42, height: 42)
-
                 Image(systemName: icon)
                     .font(.system(size: 18, weight: .medium))
                     .foregroundStyle(color)
             }
+            .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.system(size: 16, weight: .semibold, design: .default))
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
-
                 Text(subtitle)
-                    .font(.system(size: 13, weight: .regular, design: .default))
+                    .font(.system(size: 13, weight: .regular))
                     .foregroundStyle(Color(red: 0.5, green: 0.4, blue: 0.6))
             }
 
@@ -357,6 +321,7 @@ struct ContentView: View {
             Image(systemName: "chevron.right")
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(Color(red: 0.7, green: 0.6, blue: 0.8))
+                .accessibilityHidden(true)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
@@ -368,14 +333,37 @@ struct ContentView: View {
         .padding(.horizontal, 20)
     }
 
+    private var statsSection: some View {
+        VStack(spacing: 12) {
+            Text(languageManager.localized("stats_title"))
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
+                .frame(maxWidth: .infinity)
+
+            HStack(spacing: 16) {
+                statCard(value: "\(pendingReminders.count)", label: languageManager.localized("stats_pending"), color: .pink)
+                statCard(value: "\(completedReminders.count)", label: languageManager.localized("stats_completed"), color: .mint)
+                statCard(value: "\(reminders.count)", label: languageManager.localized("stats_total"), color: .purple)
+            }
+        }
+        .padding(20)
+        .background(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(.white.opacity(0.92))
+                .shadow(color: Color(red: 0.2, green: 0.1, blue: 0.3).opacity(0.08), radius: 12, y: 4)
+        )
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .accessibilityElement(children: .contain)
+    }
+
     private func statCard(value: String, label: String, color: Color) -> some View {
         VStack(spacing: 6) {
             Text(value)
                 .font(.system(size: 26, weight: .bold, design: .rounded))
                 .foregroundStyle(color)
-
             Text(label)
-                .font(.system(size: 11, weight: .semibold, design: .default))
+                .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(Color(red: 0.4, green: 0.3, blue: 0.5))
         }
         .frame(maxWidth: .infinity)
@@ -384,6 +372,8 @@ struct ContentView: View {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .fill(color.opacity(0.06))
         )
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(label): \(value)")
     }
 
     // MARK: - Empty State
@@ -402,18 +392,20 @@ struct ContentView: View {
                     secondaryColor: Color(red: 0.9, green: 0.7, blue: 1.0)
                 )
             }
+            .accessibilityHidden(true)
 
             Text(languageManager.localized("empty_state_title"))
-                .font(.system(size: 22, weight: .bold, design: .default))
+                .font(.system(size: 22, weight: .bold))
                 .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
 
             Text(languageManager.localized("empty_state_message"))
-                .font(.system(size: 15, weight: .medium, design: .default))
+                .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(Color(red: 0.45, green: 0.3, blue: 0.55))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
         }
         .padding(.top, 60)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - FAB
@@ -421,7 +413,6 @@ struct ContentView: View {
     private var fabButton: some View {
         Button(action: { showAddReminder = true }) {
             ZStack {
-                // Glow
                 Circle()
                     .fill(Color.pink.opacity(0.3))
                     .frame(width: 72, height: 72)
@@ -445,45 +436,8 @@ struct ContentView: View {
         }
         .scaleEffect(appeared ? 1 : 0)
         .animation(.spring(response: 0.5, dampingFraction: 0.6).delay(0.3), value: appeared)
-    }
-
-    // MARK: - Tab Bar
-
-    private var tabBar: some View {
-        HStack(spacing: 0) {
-            tabBarItem(icon: "house.fill", label: languageManager.localized("tab_home"), index: 0, color: Color(red: 0.89, green: 0.0, blue: 0.49))
-            tabBarItem(icon: "calendar", label: languageManager.localized("tab_calendar"), index: 1, color: Color(red: 0.7, green: 0.4, blue: 0.95))
-            tabBarItem(icon: "bubble.left.and.bubble.right.fill", label: languageManager.localized("tab_chat"), index: 2, color: Color(red: 0.2, green: 0.7, blue: 0.6))
-            tabBarItem(icon: "gearshape.fill", label: languageManager.localized("tab_settings"), index: 3, color: Color(red: 0.45, green: 0.35, blue: 0.55))
-        }
-        .frame(height: 70)
-        .background(
-            RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .fill(.white.opacity(0.92))
-                .shadow(color: Color(red: 0.2, green: 0.1, blue: 0.3).opacity(0.12), radius: 24, y: -6)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 28, style: .continuous)
-                        .stroke(Color(red: 0.7, green: 0.5, blue: 0.85).opacity(0.2), lineWidth: 0.5)
-                )
-        )
-        .padding(.horizontal, 16)
-        .padding(.bottom, 16)
-    }
-
-    private func tabBarItem(icon: String, label: String, index: Int, color: Color) -> some View {
-        Button(action: {
-            withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
-                selectedTab = index
-            }
-        }) {
-            KawaiiTabIcon(
-                systemName: icon,
-                label: label,
-                isSelected: selectedTab == index,
-                color: color
-            )
-            .frame(maxWidth: .infinity)
-        }
+        .accessibilityLabel(languageManager.localized("add_reminder_title"))
+        .accessibilityHint("Double tap to add a new reminder")
     }
 
     // MARK: - Helpers
@@ -516,7 +470,6 @@ struct ContentView: View {
         withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
             let newReminder = Reminder(title: title, iconName: icon, iconColor: color, priority: priority, dueDate: dueDate, notificationTime: notificationTime)
             modelContext.insert(newReminder)
-
             if notificationTime != nil {
                 notificationManager.scheduleNotification(for: newReminder)
             }
@@ -528,12 +481,7 @@ struct ContentView: View {
             withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
                 reminder.isCompleted = true
                 reminder.completedAt = Date()
-            }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-                withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
-                    notificationManager.cancelNotification(for: reminder)
-                    modelContext.delete(reminder)
-                }
+                notificationManager.cancelNotification(for: reminder)
             }
         } else {
             withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
@@ -574,6 +522,7 @@ struct LanguagePickerSheet: View {
                                     Circle()
                                         .fill(isSelected ? Color(red: 0.89, green: 0.0, blue: 0.49).opacity(0.08) : Color(red: 0.94, green: 0.92, blue: 0.97))
                                 )
+                                .accessibilityHidden(true)
 
                             Text(lang.name)
                                 .font(.system(size: 17, weight: isSelected ? .semibold : .medium))
@@ -585,10 +534,12 @@ struct LanguagePickerSheet: View {
                                 Image(systemName: "checkmark.circle.fill")
                                     .font(.system(size: 22))
                                     .foregroundStyle(Color(red: 0.89, green: 0.0, blue: 0.49))
+                                    .accessibilityLabel("Selected")
                             } else {
                                 Circle()
                                     .stroke(Color(red: 0.8, green: 0.75, blue: 0.85), lineWidth: 1.5)
                                     .frame(width: 22, height: 22)
+                                    .accessibilityHidden(true)
                             }
                         }
                         .padding(.horizontal, 18)
@@ -604,6 +555,8 @@ struct LanguagePickerSheet: View {
                         )
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(lang.name)
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }
             .padding(.horizontal, 20)

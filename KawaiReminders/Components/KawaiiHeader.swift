@@ -2,7 +2,7 @@
 //  KawaiiHeader.swift
 //  KawaiReminders
 //
-//  Kawaii-themed header with custom icon compositions (no generic emojis)
+//  Kawaii header with localized greeting, dynamic date, and VoiceOver support.
 //
 
 import SwiftUI
@@ -13,19 +13,18 @@ struct KawaiiHeader: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            // Title row
             VStack(spacing: 4) {
                 Text(greeting)
-                    .font(.system(size: 14, weight: .medium, design: .default))
+                    .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(Color(red: 0.45, green: 0.3, blue: 0.55))
+                    .accessibilityHidden(true) // Combined with title below
 
                 Text(languageManager.localized("today"))
-                    .font(.system(size: 34, weight: .bold, design: .default))
+                    .font(.system(size: 34, weight: .bold))
                     .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
 
-                // Date badge
                 Text(formattedDate)
-                    .font(.system(size: 12, weight: .semibold, design: .default))
+                    .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(Color(red: 0.45, green: 0.3, blue: 0.55))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
@@ -45,6 +44,8 @@ struct KawaiiHeader: View {
         .onAppear {
             appeared = true
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(greeting). \(languageManager.localized("today")), \(formattedDate)")
     }
 
     private var greeting: String {

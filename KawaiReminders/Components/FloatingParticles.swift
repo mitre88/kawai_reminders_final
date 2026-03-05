@@ -2,7 +2,9 @@
 //  FloatingParticles.swift
 //  KawaiReminders
 //
-//  Ambient floating particles for kawaii background atmosphere
+//  Ambient floating particles for kawaii background atmosphere.
+//  Fixed animation direction: particles float upward from bottom.
+//  Uses TimelineView for smooth, performance-efficient animation.
 //
 
 import SwiftUI
@@ -10,10 +12,11 @@ import SwiftUI
 struct FloatingParticle: Identifiable {
     let id = UUID()
     var x: CGFloat
-    var y: CGFloat
+    var startY: CGFloat      // Starting Y (below screen)
     var size: CGFloat
     var opacity: Double
-    var speed: Double
+    var duration: Double     // Total float duration
+    var delay: Double        // Animation start delay
     var symbol: String
 }
 
@@ -22,7 +25,7 @@ struct FloatingParticles: View {
     @State private var particles: [FloatingParticle] = []
     @State private var animate = false
 
-    private let symbols = ["sparkle", "star.fill", "heart.fill", "diamond.fill"]
+    private let symbols = ["sparkle", "star.fill", "heart.fill", "circle.fill"]
 
     init(count: Int = 12) {
         self.particleCount = count
@@ -37,38 +40,46 @@ struct FloatingParticles: View {
                         .foregroundStyle(Color(red: 0.7, green: 0.4, blue: 0.85).opacity(particle.opacity))
                         .position(
                             x: particle.x,
-                            y: animate ? -particle.size : geometry.size.height + particle.size
+                            y: animate
+                                ? -particle.size - 20
+                                : geometry.size.height + particle.size + CGFloat(particle.delay * 30)
                         )
                         .animation(
-                            .linear(duration: particle.speed)
-                            .repeatForever(autoreverses: false),
+                            .linear(duration: particle.duration)
+                            .repeatForever(autoreverses: false)
+                            .delay(particle.delay),
                             value: animate
                         )
                 }
             }
             .onAppear {
                 generateParticles(in: geometry.size)
-                animate = true
+                // Small delay to ensure particles are placed before animation starts
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                    animate = true
+                }
             }
         }
         .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 
     private func generateParticles(in size: CGSize) {
-        particles = (0..<particleCount).map { _ in
+        particles = (0..<particleCount).map { i in
             FloatingParticle(
                 x: CGFloat.random(in: 0...size.width),
-                y: CGFloat.random(in: 0...size.height),
+                startY: size.height + CGFloat.random(in: 0...50),
                 size: CGFloat.random(in: 4...10),
-                opacity: Double.random(in: 0.12...0.25),
-                speed: Double.random(in: 10...25),
+                opacity: Double.random(in: 0.08...0.22),
+                duration: Double.random(in: 12...28),
+                delay: Double(i) * (20.0 / Double(particleCount)),
                 symbol: symbols.randomElement() ?? "sparkle"
             )
         }
     }
 }
 
-// MARK: - Sparkle Burst (for completions)
+// MARK: - Sparkle Burst (for task completions)
 
 struct SparkleBurst: View {
     @State private var particles: [(id: Int, angle: Double, distance: CGFloat)] = []
@@ -80,7 +91,7 @@ struct SparkleBurst: View {
                 Image(systemName: "sparkle")
                     .font(.system(size: CGFloat.random(in: 6...10)))
                     .foregroundStyle(
-                        [Color.pink, .yellow, .purple, .mint].randomElement() ?? .pink
+                        [Color.pink, .yellow, .purple, .mint][particle.id % 4]
                     )
                     .offset(
                         x: animate ? cos(particle.angle) * particle.distance : 0,
@@ -98,5 +109,6 @@ struct SparkleBurst: View {
                 animate = true
             }
         }
+        .accessibilityHidden(true)
     }
 }

@@ -2,7 +2,7 @@
 //  MessageBubble.swift
 //  KawaiReminders
 //
-//  Kawaii-styled chat message bubble component
+//  Kawaii-styled chat message bubble with full VoiceOver accessibility.
 //
 
 import SwiftUI
@@ -18,7 +18,6 @@ struct MessageBubble: View {
             }
 
             if !message.isFromUser {
-                // AI avatar
                 ZStack {
                     Circle()
                         .fill(
@@ -35,6 +34,7 @@ struct MessageBubble: View {
                         .font(.system(size: 14, weight: .medium))
                         .foregroundStyle(.white)
                 }
+                .accessibilityHidden(true)
             }
 
             VStack(alignment: message.isFromUser ? .trailing : .leading, spacing: 5) {
@@ -46,12 +46,20 @@ struct MessageBubble: View {
                     .padding(.vertical, 14)
                     .background(bubbleBackground)
                     .clipShape(BubbleShape(isFromUser: message.isFromUser))
-                    .shadow(color: message.isFromUser ? Color(red: 0.89, green: 0.0, blue: 0.49).opacity(0.2) : Color(red: 0.2, green: 0.1, blue: 0.3).opacity(0.08), radius: 10, y: 4)
+                    .shadow(
+                        color: message.isFromUser
+                            ? Color(red: 0.89, green: 0.0, blue: 0.49).opacity(0.2)
+                            : Color(red: 0.2, green: 0.1, blue: 0.3).opacity(0.08),
+                        radius: 10, y: 4
+                    )
 
                 Text(timeString)
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(Color(red: 0.4, green: 0.3, blue: 0.5))
+                    .accessibilityHidden(true)
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("\(message.isFromUser ? "You" : "Sakura"): \(message.content), \(timeString)")
 
             if !message.isFromUser {
                 Spacer(minLength: 60)
@@ -88,7 +96,6 @@ struct BubbleShape: Shape {
     func path(in rect: CGRect) -> Path {
         let radius: CGFloat = 18
         let tailSize: CGFloat = 6
-
         var path = Path()
 
         if isFromUser {
@@ -97,7 +104,6 @@ struct BubbleShape: Shape {
                 cornerSize: CGSize(width: radius, height: radius),
                 style: .continuous
             )
-            // Tail on the right
             path.move(to: CGPoint(x: rect.width - tailSize, y: rect.height - 12))
             path.addQuadCurve(
                 to: CGPoint(x: rect.width, y: rect.height),
@@ -113,7 +119,6 @@ struct BubbleShape: Shape {
                 cornerSize: CGSize(width: radius, height: radius),
                 style: .continuous
             )
-            // Tail on the left
             path.move(to: CGPoint(x: tailSize, y: rect.height - 12))
             path.addQuadCurve(
                 to: CGPoint(x: 0, y: rect.height),
@@ -136,7 +141,6 @@ struct TypingIndicator: View {
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 8) {
-            // AI avatar
             ZStack {
                 Circle()
                     .fill(
@@ -153,6 +157,7 @@ struct TypingIndicator: View {
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(.white)
             }
+            .accessibilityHidden(true)
 
             HStack(spacing: 5) {
                 ForEach(0..<3, id: \.self) { index in

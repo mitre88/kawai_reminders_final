@@ -2,8 +2,8 @@
 //  ChatView.swift
 //  KawaiReminders
 //
-//  On-device AI chat using Apple Foundation Models
-//  Chat history persisted via SwiftData for on-device memory
+//  On-device AI chat using Apple Foundation Models (iOS 26).
+//  Chat history persisted via SwiftData. Full VoiceOver support.
 //
 
 import SwiftUI
@@ -19,11 +19,9 @@ struct ChatView: View {
     @State private var showWelcome = true
     @State private var languageManager = LanguageManager.shared
     @FocusState private var isInputFocused: Bool
-    @Namespace private var scrollAnchor
 
     var body: some View {
         ZStack {
-            // Background
             LinearGradient(
                 colors: [
                     Color(red: 1.0, green: 0.82, blue: 0.9),
@@ -36,10 +34,8 @@ struct ChatView: View {
             .ignoresSafeArea()
 
             VStack(spacing: 0) {
-                // Header
                 chatHeader
 
-                // Messages
                 ScrollViewReader { proxy in
                     ScrollView {
                         LazyVStack(spacing: 12) {
@@ -59,9 +55,9 @@ struct ChatView: View {
                             if foundationService.isGenerating {
                                 TypingIndicator()
                                     .transition(.scale(scale: 0.8).combined(with: .opacity))
+                                    .accessibilityLabel("Sakura is typing")
                             }
 
-                            // Invisible scroll anchor
                             Color.clear
                                 .frame(height: 1)
                                 .id("bottom")
@@ -81,10 +77,10 @@ struct ChatView: View {
                     }
                 }
 
-                // Input bar
                 inputBar
             }
         }
+        .ignoresSafeArea(edges: .top)
         .task {
             foundationService.checkAvailability()
             foundationService.createSession(with: Array(reminders))
@@ -96,7 +92,6 @@ struct ChatView: View {
 
     private var chatHeader: some View {
         HStack(spacing: 12) {
-            // AI Avatar
             ZStack {
                 Circle()
                     .fill(
@@ -113,26 +108,31 @@ struct ChatView: View {
                     .font(.system(size: 18, weight: .medium))
                     .foregroundStyle(.white)
             }
+            .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text("Sakura")
-                    .font(.system(size: 18, weight: .bold, design: .default))
+                    .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
 
                 HStack(spacing: 4) {
                     Circle()
                         .fill(foundationService.isAvailable ? Color.green : Color.orange)
                         .frame(width: 6, height: 6)
+                        .accessibilityHidden(true)
 
-                    Text(foundationService.isAvailable ? languageManager.localized("chat_ai_status_available") : languageManager.localized("chat_ai_status_unavailable"))
-                        .font(.system(size: 12, weight: .medium, design: .default))
+                    Text(foundationService.isAvailable
+                         ? languageManager.localized("chat_ai_status_available")
+                         : languageManager.localized("chat_ai_status_unavailable"))
+                        .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(Color(red: 0.45, green: 0.3, blue: 0.55))
                 }
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Sakura AI, \(foundationService.isAvailable ? languageManager.localized("chat_ai_status_available") : languageManager.localized("chat_ai_status_unavailable"))")
 
             Spacer()
 
-            // Clear chat
             if !messages.isEmpty {
                 Button(action: clearChat) {
                     Image(systemName: "trash")
@@ -141,6 +141,7 @@ struct ChatView: View {
                         .frame(width: 36, height: 36)
                         .background(Circle().fill(Color(red: 0.2, green: 0.1, blue: 0.3).opacity(0.08)))
                 }
+                .accessibilityLabel(languageManager.localized("chat_clear"))
             }
         }
         .padding(.horizontal, 20)
@@ -157,7 +158,6 @@ struct ChatView: View {
         VStack(spacing: 20) {
             Spacer().frame(height: 40)
 
-            // Kawaii AI Character
             ZStack {
                 Circle()
                     .fill(
@@ -177,9 +177,10 @@ struct ChatView: View {
                     .foregroundStyle(Color(red: 0.85, green: 0.6, blue: 0.1))
                     .offset(x: 35, y: -30)
             }
+            .accessibilityHidden(true)
 
             Text(languageManager.localized("chat_welcome_title"))
-                .font(.system(size: 24, weight: .bold, design: .default))
+                .font(.system(size: 24, weight: .bold))
                 .foregroundStyle(Color(red: 0.2, green: 0.1, blue: 0.3))
 
             Text(languageManager.localized("chat_welcome_message"))
@@ -188,7 +189,6 @@ struct ChatView: View {
                 .multilineTextAlignment(.center)
                 .lineSpacing(4)
 
-            // Quick action buttons
             VStack(spacing: 10) {
                 quickAction(languageManager.localized("chat_quick_action_1"), icon: "checklist")
                 quickAction(languageManager.localized("chat_quick_action_2"), icon: "lightbulb.fill")
@@ -213,6 +213,7 @@ struct ChatView: View {
                         .font(.system(size: 16, weight: .medium))
                         .foregroundStyle(Color(red: 0.7, green: 0.4, blue: 0.95))
                 }
+                .accessibilityHidden(true)
 
                 Text(text)
                     .font(.system(size: 15, weight: .medium))
@@ -225,6 +226,7 @@ struct ChatView: View {
                 Image(systemName: "arrow.right.circle.fill")
                     .font(.system(size: 18))
                     .foregroundStyle(Color(red: 0.7, green: 0.4, blue: 0.95).opacity(0.3))
+                    .accessibilityHidden(true)
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
@@ -234,19 +236,21 @@ struct ChatView: View {
                     .shadow(color: Color(red: 0.2, green: 0.1, blue: 0.3).opacity(0.06), radius: 10, y: 3)
             )
         }
+        .accessibilityLabel(text)
+        .accessibilityHint("Send this message to Sakura")
     }
 
     // MARK: - Input Bar
 
     private var inputBar: some View {
         HStack(spacing: 12) {
-            // Text field
             HStack(spacing: 8) {
                 TextField(languageManager.localized("chat_placeholder"), text: $inputText, axis: .vertical)
                     .font(.system(size: 17))
                     .lineLimit(1...4)
                     .focused($isInputFocused)
                     .onSubmit { sendMessage() }
+                    .accessibilityLabel(languageManager.localized("chat_placeholder"))
 
                 if !inputText.isEmpty {
                     Button(action: { inputText = "" }) {
@@ -254,6 +258,7 @@ struct ChatView: View {
                             .font(.system(size: 16))
                             .foregroundStyle(Color.gray.opacity(0.4))
                     }
+                    .accessibilityLabel("Clear text")
                 }
             }
             .padding(.horizontal, 16)
@@ -264,13 +269,12 @@ struct ChatView: View {
                     .shadow(color: Color(red: 0.2, green: 0.1, blue: 0.3).opacity(0.08), radius: 10, y: 3)
             )
 
-            // Send button
             Button(action: sendMessage) {
                 ZStack {
                     Circle()
                         .fill(
                             LinearGradient(
-                                colors: inputText.isEmpty
+                                colors: inputText.trimmingCharacters(in: .whitespaces).isEmpty || foundationService.isGenerating
                                     ? [Color.gray.opacity(0.3), Color.gray.opacity(0.2)]
                                     : [Color(red: 0.89, green: 0.0, blue: 0.49), Color(red: 0.7, green: 0.0, blue: 0.55)],
                                 startPoint: .topLeading,
@@ -287,6 +291,7 @@ struct ChatView: View {
             }
             .disabled(inputText.trimmingCharacters(in: .whitespaces).isEmpty || foundationService.isGenerating)
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: inputText.isEmpty)
+            .accessibilityLabel("Send message")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -300,29 +305,31 @@ struct ChatView: View {
 
     private func sendMessage() {
         let text = inputText.trimmingCharacters(in: .whitespaces)
-        guard !text.isEmpty else { return }
+        guard !text.isEmpty, !foundationService.isGenerating else { return }
 
         inputText = ""
         showWelcome = false
 
-        // Add user message
         let userMessage = ChatMessage(content: text, isFromUser: true)
         withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
             modelContext.insert(userMessage)
         }
 
-        // Get AI response
         Task {
             do {
                 let response = try await foundationService.streamMessage(text)
                 let aiMessage = ChatMessage(content: response, isFromUser: false)
-                withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
-                    modelContext.insert(aiMessage)
+                await MainActor.run {
+                    withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
+                        modelContext.insert(aiMessage)
+                    }
                 }
             } catch {
                 let errorMessage = ChatMessage(content: languageManager.localized("chat_error_message"), isFromUser: false)
-                withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
-                    modelContext.insert(errorMessage)
+                await MainActor.run {
+                    withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
+                        modelContext.insert(errorMessage)
+                    }
                 }
             }
         }
@@ -335,7 +342,6 @@ struct ChatView: View {
             }
             showWelcome = true
         }
-        // Recreate session with fresh context
         foundationService.createSession(with: Array(reminders))
     }
 }
