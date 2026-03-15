@@ -13,6 +13,7 @@ struct ChatView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \ChatMessage.createdAt) private var messages: [ChatMessage]
     @Query private var reminders: [Reminder]
+    @AppStorage("selected_theme") private var selectedThemeID = AppTheme.kawaii.rawValue
 
     @State private var foundationService = FoundationModelService()
     @State private var inputText = ""
@@ -20,14 +21,14 @@ struct ChatView: View {
     @State private var languageManager = LanguageManager.shared
     @FocusState private var isInputFocused: Bool
 
+    private var currentTheme: AppTheme {
+        AppTheme(rawValue: selectedThemeID) ?? .kawaii
+    }
+
     var body: some View {
         ZStack {
             LinearGradient(
-                colors: [
-                    Color(red: 1.0, green: 0.82, blue: 0.9),
-                    Color(red: 0.92, green: 0.75, blue: 1.0),
-                    Color(red: 0.85, green: 0.8, blue: 1.0)
-                ],
+                colors: currentTheme.gradientColors,
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
@@ -96,13 +97,13 @@ struct ChatView: View {
                 Circle()
                     .fill(
                         LinearGradient(
-                            colors: [Color(red: 0.89, green: 0.0, blue: 0.49), Color(red: 0.7, green: 0.3, blue: 0.9)],
+                            colors: [currentTheme.accentColor, currentTheme.supportingAccentColor],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
                     )
                     .frame(width: 40, height: 40)
-                    .shadow(color: .pink.opacity(0.3), radius: 6, y: 2)
+                    .shadow(color: currentTheme.accentColor.opacity(0.25), radius: 6, y: 2)
 
                 Image(systemName: "sparkles")
                     .font(.system(size: 18, weight: .medium))

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kawai Reminders App Store Screenshots</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pink-100: #ffe3f0;
+      --pink-200: #ffd1ea;
+      --pink-300: #ffb6de;
+      --pink-500: #f1087c;
+      --purple-100: #efe0ff;
+      --purple-200: #dfc5ff;
+      --purple-500: #7648d8;
+      --ink-900: #351942;
+      --ink-700: #5d446d;
+      --ink-500: #8a739b;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.9);
+      --line: rgba(111, 79, 142, 0.12);
+      --shadow-lg: 0 36px 100px rgba(95, 39, 115, 0.18);
+      --shadow-md: 0 18px 44px rgba(95, 39, 115, 0.14);
+      --shadow-sm: 0 10px 20px rgba(95, 39, 115, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 214, 235, 0.95), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(210, 227, 255, 0.9), transparent 24%),
+        linear-gradient(180deg, #f7edf8 0%, #efe1fb 100%);
+      color: var(--ink-900);
+      padding: 48px;
+      display: grid;
+      gap: 48px;
+      justify-content: center;
+    }
+
+    .artboard {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(255, 225, 239, 0.94), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(220, 231, 255, 0.9), transparent 22%),
+        linear-gradient(180deg, #f8ddea 0%, #edd0f8 100%);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .iphone {
+      width: 1242px;
+      height: 2688px;
+      border-radius: 88px;
+    }
+
+    .ipad {
+      width: 2064px;
+      height: 2752px;
+      border-radius: 72px;
+    }
+
+    .island {
+      position: absolute;
+      top: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 92px;
+      border-radius: 999px;
+      background: #09090b;
+      z-index: 5;
+    }
+
+    .status-bar {
+      position: absolute;
+      top: 56px;
+      left: 72px;
+      right: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 42px;
+      font-weight: 700;
+      color: #251429;
+      z-index: 4;
+    }
+
+    .status-icons {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .wifi,
+    .battery {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wifi::before {
+      content: "";
+      width: 26px;
+      height: 18px;
+      border: 6px solid #251429;
+      border-top-color: #251429;
+      border-left-color: transparent;
+      border-right-color: transparent;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      transform: translateY(4px);
+    }
+
+    .battery {
+      width: 44px;
+      height: 22px;
+      border: 3px solid #251429;
+      border-radius: 6px;
+      position: relative;
+    }
+
+    .battery::before {
+      content: "";
+      position: absolute;
+      right: -7px;
+      top: 5px;
+      width: 4px;
+      height: 10px;
+      background: #251429;
+      border-radius: 2px;
+    }
+
+    .battery::after {
+      content: "";
+      width: 28px;
+      height: 12px;
+      background: #251429;
+      border-radius: 3px;
+    }
+
+    .screen-content {
+      position: absolute;
+      inset: 0;
+      padding: 156px 68px 52px;
+    }
+
+    .ipad .screen-content {
+      padding: 130px 116px 68px;
+    }
+
+    .dots {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .dot {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(167, 111, 206, 0.18);
+      filter: blur(1px);
+    }
+
+    .hero-title {
+      font-size: 92px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin: 0;
+      text-align: center;
+      color: var(--ink-900);
+    }
+
+    .hero-chip {
+      margin: 26px auto 0;
+      width: fit-content;
+      padding: 16px 32px;
+      border-radius: 999px;
+      background: rgba(225, 201, 241, 0.88);
+      font-size: 34px;
+      color: var(--ink-700);
+      font-weight: 700;
+    }
+
+    .cards {
+      margin-top: 44px;
+      display: grid;
+      gap: 26px;
+    }
+
+    .ipad .cards {
+      max-width: 1220px;
+      margin-left: auto;
+      margin-right: auto;
+      gap: 28px;
+    }
+
+    .card {
+      padding: 28px 30px;
+      border-radius: 36px;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .icon-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 40px;
+      font-weight: 700;
+      flex: none;
+    }
+
+    .pink { background: linear-gradient(135deg, #ff77bb, #f1087c); }
+    .violet { background: linear-gradient(135deg, #9c75ff, #7648d8); }
+    .blue { background: linear-gradient(135deg, #66c5ff, #2a7dff); }
+    .mint { background: linear-gradient(135deg, #7fe5c4, #18a06e); }
+
+    .card-copy {
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 8px;
+      color: var(--ink-900);
+    }
+
+    .card-subtitle {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.35;
+      color: var(--ink-700);
+    }
+
+    .pill {
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(241, 8, 124, 0.12);
+      color: var(--pink-500);
+      font-size: 24px;
+      font-weight: 800;
+      flex: none;
+    }
+
+    .section-title {
+      margin: 34px 0 18px;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink-700);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tabbar {
+      position: absolute;
+      left: 52px;
+      right: 52px;
+      bottom: 44px;
+      height: 154px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.58);
+      backdrop-filter: blur(32px);
+      border: 1px solid rgba(255,255,255,0.7);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ipad .tabbar {
+      left: 86px;
+      right: 86px;
+      bottom: 58px;
+      height: 142px;
+      border-radius: 42px;
+    }
+
+    .tab {
+      text-align: center;
+      color: var(--ink-700);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      opacity: 0.88;
+    }
+
+    .tab .glyph {
+      display: block;
+      font-size: 38px;
+      margin-bottom: 8px;
+    }
+
+    .tab.active {
+      color: var(--pink-500);
+      opacity: 1;
+    }
+
+    .fab {
+      position: absolute;
+      right: 72px;
+      bottom: 248px;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff4ca5, #f1087c);
+      box-shadow: 0 24px 46px rgba(241, 8, 124, 0.35);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 72px;
+      font-weight: 300;
+    }
+
+    .chat-stack {
+      margin-top: 48px;
+      display: grid;
+      gap: 24px;
+      padding-bottom: 260px;
+    }
+
+    .bubble {
+      max-width: 76%;
+      padding: 26px 30px;
+      border-radius: 36px;
+      font-size: 32px;
+      line-height: 1.4;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bubble.user {
+      margin-left: auto;
+      background: linear-gradient(135deg, #ff54aa, #f1087c);
+      color: #fff;
+      border-bottom-right-radius: 14px;
+    }
+
+    .bubble.ai {
+      background: rgba(255,255,255,0.78);
+      color: var(--ink-900);
+      border-bottom-left-radius: 14px;
+    }
+
+    .composer {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 54px;
+      height: 140px;
+      border-radius: 42px;
+      background: rgba(255,255,255,0.68);
+      backdrop-filter: blur(28px);
+      border: 1px solid rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px 0 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .composer-text {
+      font-size: 31px;
+      color: #8b7a95;
+    }
+
+    .composer-send {
+      width: 84px;
+      height: 84px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #9f82ff, #7d53dc);
+      color: #fff;
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    .settings-panel {
+      margin-top: 40px;
+      display: grid;
+      gap: 22px;
+      padding-bottom: 240px;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 30px;
+      border-radius: 34px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .row-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 26px;
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      color: white;
+      flex: none;
+    }
+
+    .row-copy {
+      flex: 1;
+    }
+
+    .row-title {
+      margin: 0 0 8px;
+      font-size: 35px;
+      font-weight: 800;
+      color: var(--ink-900);
+      letter-spacing: -0.03em;
+    }
+
+    .row-subtitle {
+      margin: 0;
+      font-size: 27px;
+      color: var(--ink-700);
+    }
+
+    .chevron {
+      font-size: 42px;
+      color: #b39fc1;
+      font-weight: 300;
+    }
+
+    .theme-stack {
+      margin-top: 34px;
+      display: grid;
+      gap: 20px;
+      padding-bottom: 240px;
+    }
+
+    .theme-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 26px 28px;
+      border-radius: 34px;
+      background: rgba(255,255,255,0.82);
+      border: 2px solid transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-row.selected {
+      border-color: rgba(241, 8, 124, 0.24);
+      box-shadow: 0 24px 54px rgba(241, 8, 124, 0.12);
+    }
+
+    .theme-chip {
+      width: 84px;
+      height: 84px;
+      border-radius: 28px;
+      flex: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme-chip::after {
+      content: attr(data-icon);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 34px;
+      font-weight: 700;
+    }
+
+    .theme-name {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--ink-900);
+      letter-spacing: -0.03em;
+    }
+
+    .theme-check {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--pink-500);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 22px;
+      font-weight: 900;
+      flex: none;
+    }
+
+    .glass-header {
+      margin-top: 22px;
+      padding: 34px 36px;
+      border-radius: 40px;
+      background: rgba(255,255,255,0.52);
+      border: 1px solid rgba(255,255,255,0.7);
+      backdrop-filter: blur(28px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .glass-header h2 {
+      margin: 0;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .glass-header p {
+      margin: 12px 0 0;
+      font-size: 28px;
+      line-height: 1.4;
+      color: var(--ink-700);
+    }
+  </style>
+</head>
+<body>
+  <section id="iphone-home" class="artboard iphone">
+    <div class="island"></div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="status-icons"><span class="wifi"></span><span class="battery"></span></span>
+    </div>
+    <div class="dots">
+      <span class="dot" style="top:350px;left:108px"></span>
+      <span class="dot" style="top:560px;right:120px"></span>
+      <span class="dot" style="bottom:860px;left:90px"></span>
+    </div>
+    <div class="screen-content">
+      <h1 class="hero-title">Today</h1>
+      <div class="hero-chip">Wed Mar 11</div>
+      <div class="section-title"><span>Pending</span><span>3</span></div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon-badge pink">🎂</div>
+          <div class="card-copy">
+            <h2 class="card-title">Buy birthday candles</h2>
+            <p class="card-subtitle">Due today • Notification in 2 hours</p>
+          </div>
+          <div class="pill">High</div>
+        </article>
+        <article class="card">
+          <div class="icon-badge violet">💐</div>
+          <div class="card-copy">
+            <h2 class="card-title">Order flowers for mom</h2>
+            <p class="card-subtitle">Tomorrow • Suggested by Sakura AI</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="icon-badge blue">🎉</div>
+          <div class="card-copy">
+            <h2 class="card-title">Send party invitations</h2>
+            <p class="card-subtitle">In 2 days • Share with family group</p>
+          </div>
+        </article>
+      </div>
+      <div class="section-title"><span>Completed</span><span>1</span></div>
+      <article class="card" style="opacity:0.9">
+        <div class="icon-badge mint">🎁</div>
+        <div class="card-copy">
+          <h2 class="card-title">Wrap the gift box</h2>
+          <p class="card-subtitle">Completed 40 minutes ago</p>
+        </div>
+      </article>
+    </div>
+    <div class="fab">+</div>
+    <nav class="tabbar">
+      <div class="tab active"><span class="glyph">⌂</span>Home</div>
+      <div class="tab"><span class="glyph">▣</span>Calendar</div>
+      <div class="tab"><span class="glyph">◌</span>Chat</div>
+      <div class="tab"><span class="glyph">⚙</span>Settings</div>
+    </nav>
+  </section>
+
+  <section id="iphone-chat" class="artboard iphone">
+    <div class="island"></div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="status-icons"><span class="wifi"></span><span class="battery"></span></span>
+    </div>
+    <div class="screen-content">
+      <h1 class="hero-title">Sakura</h1>
+      <div class="hero-chip">Apple Intelligence</div>
+      <div class="glass-header">
+        <h2>On-device planning</h2>
+        <p>Private suggestions, gentle nudges, and smart prioritization without leaving your iPhone or iPad.</p>
+      </div>
+      <div class="chat-stack">
+        <div class="bubble user">What should I finish first today?</div>
+        <div class="bubble ai">Start with the birthday candles, then order the flowers. That clears your urgent tasks first, nyan~</div>
+        <div class="bubble user">Can you turn that into a calm plan?</div>
+        <div class="bubble ai">Of course. I made your evening flow lighter: candles now, flowers next, invitations tomorrow morning.</div>
+      </div>
+      <div class="composer">
+        <div class="composer-text">Ask Sakura for help...</div>
+        <div class="composer-send">↗</div>
+      </div>
+    </div>
+    <nav class="tabbar">
+      <div class="tab"><span class="glyph">⌂</span>Home</div>
+      <div class="tab"><span class="glyph">▣</span>Calendar</div>
+      <div class="tab active"><span class="glyph">◌</span>Chat</div>
+      <div class="tab"><span class="glyph">⚙</span>Settings</div>
+    </nav>
+  </section>
+
+  <section id="iphone-settings" class="artboard iphone">
+    <div class="island"></div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="status-icons"><span class="wifi"></span><span class="battery"></span></span>
+    </div>
+    <div class="screen-content">
+      <h1 class="hero-title">Settings</h1>
+      <div class="hero-chip">Personalize your flow</div>
+      <div class="settings-panel">
+        <div class="settings-row">
+          <div class="row-icon pink">🔔</div>
+          <div class="row-copy">
+            <h2 class="row-title">Notifications</h2>
+            <p class="row-subtitle">Enabled • Timely reminders for important tasks</p>
+          </div>
+          <div class="chevron">›</div>
+        </div>
+        <div class="settings-row">
+          <div class="row-icon violet">🧠</div>
+          <div class="row-copy">
+            <h2 class="row-title">Apple Intelligence</h2>
+            <p class="row-subtitle">On-device AI for chat, suggestions, and prioritization</p>
+          </div>
+          <div class="chevron">›</div>
+        </div>
+        <div class="settings-row">
+          <div class="row-icon mint">🎨</div>
+          <div class="row-copy">
+            <h2 class="row-title">Theme</h2>
+            <p class="row-subtitle">Kawaii Pink</p>
+          </div>
+          <div class="chevron">›</div>
+        </div>
+        <div class="settings-row">
+          <div class="row-icon blue">🌐</div>
+          <div class="row-copy">
+            <h2 class="row-title">Language</h2>
+            <p class="row-subtitle">English</p>
+          </div>
+          <div class="chevron">›</div>
+        </div>
+      </div>
+    </div>
+    <nav class="tabbar">
+      <div class="tab"><span class="glyph">⌂</span>Home</div>
+      <div class="tab"><span class="glyph">▣</span>Calendar</div>
+      <div class="tab"><span class="glyph">◌</span>Chat</div>
+      <div class="tab active"><span class="glyph">⚙</span>Settings</div>
+    </nav>
+  </section>
+
+  <section id="iphone-theme" class="artboard iphone">
+    <div class="island"></div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="status-icons"><span class="wifi"></span><span class="battery"></span></span>
+    </div>
+    <div class="screen-content">
+      <h1 class="hero-title">Theme</h1>
+      <div class="hero-chip">Pick the mood</div>
+      <div class="theme-stack">
+        <div class="theme-row selected">
+          <div class="theme-chip" data-icon="♥" style="background:linear-gradient(135deg,#ffb8d8,#f1087c)"></div>
+          <div class="theme-name">Kawaii Pink</div>
+          <div class="theme-check">✓</div>
+        </div>
+        <div class="theme-row">
+          <div class="theme-chip" data-icon="◉" style="background:linear-gradient(135deg,#8bdcff,#2f8cff)"></div>
+          <div class="theme-name">Ocean Dream</div>
+        </div>
+        <div class="theme-row">
+          <div class="theme-chip" data-icon="✿" style="background:linear-gradient(135deg,#b4f1ba,#34a16d)"></div>
+          <div class="theme-name">Forest Bloom</div>
+        </div>
+        <div class="theme-row">
+          <div class="theme-chip" data-icon="☼" style="background:linear-gradient(135deg,#ffd77e,#ff7f80)"></div>
+          <div class="theme-name">Sunset Glow</div>
+        </div>
+      </div>
+    </div>
+    <nav class="tabbar">
+      <div class="tab"><span class="glyph">⌂</span>Home</div>
+      <div class="tab"><span class="glyph">▣</span>Calendar</div>
+      <div class="tab"><span class="glyph">◌</span>Chat</div>
+      <div class="tab active"><span class="glyph">⚙</span>Settings</div>
+    </nav>
+  </section>
+
+  <section id="ipad-home" class="artboard ipad">
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="status-icons"><span class="wifi"></span><span class="battery"></span></span>
+    </div>
+    <div class="dots">
+      <span class="dot" style="top:260px;left:180px"></span>
+      <span class="dot" style="top:520px;right:220px"></span>
+      <span class="dot" style="bottom:660px;left:200px"></span>
+      <span class="dot" style="bottom:1040px;right:240px"></span>
+    </div>
+    <div class="screen-content">
+      <h1 class="hero-title" style="font-size:110px">Today</h1>
+      <div class="hero-chip" style="font-size:38px">Wed Mar 11</div>
+      <div class="cards" style="margin-top:54px">
+        <article class="card">
+          <div class="icon-badge pink">🎂</div>
+          <div class="card-copy">
+            <h2 class="card-title">Buy birthday candles</h2>
+            <p class="card-subtitle">Due today • Notification in 2 hours</p>
+          </div>
+          <div class="pill">High</div>
+        </article>
+        <article class="card">
+          <div class="icon-badge violet">💐</div>
+          <div class="card-copy">
+            <h2 class="card-title">Order flowers for mom</h2>
+            <p class="card-subtitle">Tomorrow • Suggested by Sakura AI</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="icon-badge blue">🎉</div>
+          <div class="card-copy">
+            <h2 class="card-title">Send party invitations</h2>
+            <p class="card-subtitle">In 2 days • Share with family group</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="icon-badge mint">🎁</div>
+          <div class="card-copy">
+            <h2 class="card-title">Wrap the gift box</h2>
+            <p class="card-subtitle">Completed 40 minutes ago</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="fab" style="right:122px;bottom:260px">+</div>
+    <nav class="tabbar">
+      <div class="tab active"><span class="glyph">⌂</span>Home</div>
+      <div class="tab"><span class="glyph">▣</span>Calendar</div>
+      <div class="tab"><span class="glyph">◌</span>Chat</div>
+      <div class="tab"><span class="glyph">⚙</span>Settings</div>
+    </nav>
+  </section>
+
+  <section id="ipad-chat" class="artboard ipad">
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="status-icons"><span class="wifi"></span><span class="battery"></span></span>
+    </div>
+    <div class="screen-content">
+      <h1 class="hero-title" style="font-size:106px">Sakura</h1>
+      <div class="hero-chip" style="font-size:38px">Apple Intelligence</div>
+      <div class="glass-header" style="max-width:1180px;margin-left:auto;margin-right:auto">
+        <h2>Private AI, calm planning</h2>
+        <p>Kawai Reminders keeps your conversations and suggestions on device while helping you sort urgent tasks, routines, and celebrations.</p>
+      </div>
+      <div class="chat-stack" style="max-width:1240px;margin-left:auto;margin-right:auto">
+        <div class="bubble user">What should I finish first today?</div>
+        <div class="bubble ai">Start with the birthday candles, then order the flowers. That clears your urgent tasks first, nyan~</div>
+        <div class="bubble user">Can you make it gentler?</div>
+        <div class="bubble ai">Yes. I made a calm sequence for the evening so you can finish what matters without feeling rushed.</div>
+      </div>
+      <div class="composer" style="left:120px;right:120px">
+        <div class="composer-text">Ask Sakura for help...</div>
+        <div class="composer-send">↗</div>
+      </div>
+    </div>
+    <nav class="tabbar">
+      <div class="tab"><span class="glyph">⌂</span>Home</div>
+      <div class="tab"><span class="glyph">▣</span>Calendar</div>
+      <div class="tab active"><span class="glyph">◌</span>Chat</div>
+      <div class="tab"><span class="glyph">⚙</span>Settings</div>
+    </nav>
+  </section>
+
+  <section id="ipad-settings" class="artboard ipad">
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="status-icons"><span class="wifi"></span><span class="battery"></span></span>
+    </div>
+    <div class="screen-content">
+      <h1 class="hero-title" style="font-size:108px">Settings</h1>
+      <div class="hero-chip" style="font-size:38px">Customize your assistant</div>
+      <div class="settings-panel" style="max-width:1200px;margin-left:auto;margin-right:auto;margin-top:52px">
+        <div class="settings-row">
+          <div class="row-icon pink">🔔</div>
+          <div class="row-copy">
+            <h2 class="row-title">Notifications</h2>
+            <p class="row-subtitle">Enabled • Timely reminders for important tasks</p>
+          </div>
+          <div class="chevron">›</div>
+        </div>
+        <div class="settings-row">
+          <div class="row-icon violet">🧠</div>
+          <div class="row-copy">
+            <h2 class="row-title">Apple Intelligence</h2>
+            <p class="row-subtitle">On-device chat, suggestions, and smart prioritization</p>
+          </div>
+          <div class="chevron">›</div>
+        </div>
+        <div class="settings-row">
+          <div class="row-icon mint">🎨</div>
+          <div class="row-copy">
+            <h2 class="row-title">Theme</h2>
+            <p class="row-subtitle">Kawaii Pink</p>
+          </div>
+          <div class="chevron">›</div>
+        </div>
+        <div class="settings-row">
+          <div class="row-icon blue">🌐</div>
+          <div class="row-copy">
+            <h2 class="row-title">Language</h2>
+            <p class="row-subtitle">English</p>
+          </div>
+          <div class="chevron">›</div>
+        </div>
+      </div>
+    </div>
+    <nav class="tabbar">
+      <div class="tab"><span class="glyph">⌂</span>Home</div>
+      <div class="tab"><span class="glyph">▣</span>Calendar</div>
+      <div class="tab"><span class="glyph">◌</span>Chat</div>
+      <div class="tab active"><span class="glyph">⚙</span>Settings</div>
+    </nav>
+  </section>
+
+  <section id="ipad-theme" class="artboard ipad">
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="status-icons"><span class="wifi"></span><span class="battery"></span></span>
+    </div>
+    <div class="screen-content">
+      <h1 class="hero-title" style="font-size:108px">Theme</h1>
+      <div class="hero-chip" style="font-size:38px">A calmer palette in one tap</div>
+      <div class="theme-stack" style="max-width:1200px;margin-left:auto;margin-right:auto;margin-top:54px">
+        <div class="theme-row selected">
+          <div class="theme-chip" data-icon="♥" style="background:linear-gradient(135deg,#ffb8d8,#f1087c)"></div>
+          <div class="theme-name">Kawaii Pink</div>
+          <div class="theme-check">✓</div>
+        </div>
+        <div class="theme-row">
+          <div class="theme-chip" data-icon="◉" style="background:linear-gradient(135deg,#8bdcff,#2f8cff)"></div>
+          <div class="theme-name">Ocean Dream</div>
+        </div>
+        <div class="theme-row">
+          <div class="theme-chip" data-icon="✿" style="background:linear-gradient(135deg,#b4f1ba,#34a16d)"></div>
+          <div class="theme-name">Forest Bloom</div>
+        </div>
+        <div class="theme-row">
+          <div class="theme-chip" data-icon="☼" style="background:linear-gradient(135deg,#ffd77e,#ff7f80)"></div>
+          <div class="theme-name">Sunset Glow</div>
+        </div>
+      </div>
+    </div>
+    <nav class="tabbar">
+      <div class="tab"><span class="glyph">⌂</span>Home</div>
+      <div class="tab"><span class="glyph">▣</span>Calendar</div>
+      <div class="tab"><span class="glyph">◌</span>Chat</div>
+      <div class="tab active"><span class="glyph">⚙</span>Settings</div>
+    </nav>
+  </section>
+</body>
+</html>

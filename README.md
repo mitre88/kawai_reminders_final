@@ -79,6 +79,46 @@ A delightful iOS 26 reminder app with a kawaii pastel aesthetic, featuring Liqui
    - Press `⌘ + R` or click the Play button
    - The app will build and launch automatically
 
+## App Review Prep
+
+### Settings Navigation Fix
+- `Notifications`, `Apple Intelligence`, and `Theme` now open through `NavigationStack` path-based navigation instead of multiple modal sheets attached to the root tab container.
+- The app no longer asks for notification permission automatically on launch, which keeps first-run review flows deterministic.
+
+### Deterministic Demo Launch
+The app supports launch arguments for review and screenshots:
+
+```bash
+UITestMode
+UITestSeedDemo
+UITestSkipLaunchScreen
+UITestTab settings
+UITestSettingsDestination theme
+```
+
+You can also deep link directly to settings destinations:
+
+```bash
+kawaireminders://tab/settings/notifications
+kawaireminders://tab/settings/apple-intelligence
+kawaireminders://tab/settings/theme
+```
+
+### Screenshot Generation
+Use the helper below to rebuild the project, seed demo data, and capture App Store screenshots for the `6.5-inch` iPhone and `13-inch` iPad slots:
+
+```bash
+./scripts/generate_store_screenshots.sh
+```
+
+If the simulators were just created, open Simulator once and let each device finish its first boot before running the script.
+
+Generated files are written to:
+
+```bash
+screenshots/generated
+```
+
 ## 📁 Project Structure
 
 ```
